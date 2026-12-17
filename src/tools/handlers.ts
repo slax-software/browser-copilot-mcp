@@ -5,10 +5,23 @@ import { errorResult, jsonResult } from '../lib/result.js';
 export interface ToolHandlers {
   open(args: { url: string }): Promise<CallToolResult>;
   readPage(): Promise<CallToolResult>;
-  screenshot(args?: { fullPage?: boolean }): Promise<CallToolResult>;
-  click(args: { selector: string }): Promise<CallToolResult>;
-  type(args: { selector: string; text: string }): Promise<CallToolResult>;
+  snapshot(): Promise<CallToolResult>;
+  listForms(): Promise<CallToolResult>;
+  screenshot(args?: { fullPage?: boolean; selector?: string }): Promise<CallToolResult>;
+  click(args: { target: string }): Promise<CallToolResult>;
+  hover(args: { target: string }): Promise<CallToolResult>;
+  type(args: { target: string; text: string; slowly?: boolean }): Promise<CallToolResult>;
+  selectOption(args: { target: string; value: string }): Promise<CallToolResult>;
   press(args: { key: string }): Promise<CallToolResult>;
+  waitFor(args: { selector?: string; text?: string; timeoutMs?: number }): Promise<CallToolResult>;
+  goBack(): Promise<CallToolResult>;
+  reload(): Promise<CallToolResult>;
+  extractTable(args: { selector: string }): Promise<CallToolResult>;
+  consoleLogs(args?: { clear?: boolean }): Promise<CallToolResult>;
+  saveState(args: { path: string }): Promise<CallToolResult>;
+  loadState(args: { path: string }): Promise<CallToolResult>;
+  savePage(args: { path: string; format?: 'markdown' | 'html' }): Promise<CallToolResult>;
+  setViewport(args: { width: number; height: number }): Promise<CallToolResult>;
   close(): Promise<CallToolResult>;
 }
 
@@ -30,9 +43,18 @@ export function createToolHandlers(controller: BrowserController): ToolHandlers 
         note: UNTRUSTED_CONTENT_NOTE,
       })),
 
-    screenshot: async ({ fullPage } = {}) => {
+    snapshot: () =>
+      run('snapshot', async () => ({
+        ...(await controller.snapshot()),
+        untrusted: true,
+        note: UNTRUSTED_CONTENT_NOTE,
+      })),
+
+    listForms: () => run('list_forms', () => controller.listForms()),
+
+    screenshot: async ({ fullPage, selector } = {}) => {
       try {
-        const shot = await controller.screenshot({ fullPage });
+        const shot = await controller.screenshot({ fullPage, selector });
         const meta = await controller.pageMeta();
         return {
           content: [
@@ -46,6 +68,7 @@ export function createToolHandlers(controller: BrowserController): ToolHandlers 
                 mimeType: shot.mimeType,
                 bytes: shot.bytes,
                 fullPage: fullPage ?? false,
+                selector: selector ?? null,
               }),
             },
           ],
@@ -55,11 +78,37 @@ export function createToolHandlers(controller: BrowserController): ToolHandlers 
       }
     },
 
-    click: ({ selector }) => run('click', () => controller.click(selector)),
+    click: ({ target }) => run('click', () => controller.click(target)),
 
-    type: ({ selector, text }) => run('type', () => controller.type(selector, text)),
+    hover: ({ target }) => run('hover', () => controller.hover(target)),
+
+    type: ({ target, text, slowly }) => run('type', () => controller.type(target, text, slowly)),
+
+    selectOption: ({ target, value }) =>
+      run('select_option', () => controller.selectOption(target, value)),
 
     press: ({ key }) => run('press', () => controller.press(key)),
+
+    waitFor: ({ selector, text, timeoutMs }) =>
+      run('wait_for', () => controller.waitFor({ selector, text, timeoutMs })),
+
+    goBack: () => run('go_back', () => controller.goBack()),
+
+    reload: () => run('reload', () => controller.reload()),
+
+    extractTable: ({ selector }) => run('extract_table', () => controller.extractTable(selector)),
+
+    consoleLogs: ({ clear } = {}) =>
+      run('console_logs', async () => controller.consoleLogs({ clear })),
+
+    saveState: ({ path }) => run('save_state', () => controller.saveState(path)),
+
+    loadState: ({ path }) => run('load_state', () => controller.loadState(path)),
+
+    savePage: ({ path, format }) => run('save_page', () => controller.savePage(path, format)),
+
+    setViewport: ({ width, height }) =>
+      run('set_viewport', () => controller.setViewport(width, height)),
 
     close: () => run('close', () => controller.close()),
   };
