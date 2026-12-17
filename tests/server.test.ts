@@ -33,18 +33,53 @@ describe('MCP server (in-memory round trip)', () => {
     launchMock.mockResolvedValue(browser);
   });
 
-  it('lists all seven browser tools', async () => {
+  it('lists all twenty browser tools', async () => {
     const client = await connectClient();
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual([
       'click',
       'close',
+      'console_logs',
+      'extract_table',
+      'go_back',
+      'hover',
+      'list_forms',
+      'load_state',
       'open',
       'press',
       'read_page',
+      'reload',
+      'save_page',
+      'save_state',
       'screenshot',
+      'select_option',
+      'set_viewport',
+      'snapshot',
       'type',
+      'wait_for',
     ]);
+    await client.close();
+  });
+
+  it('lists the workflow prompts', async () => {
+    const client = await connectClient();
+    const { prompts } = await client.listPrompts();
+    expect(prompts.map((p) => p.name).sort()).toEqual(['audit-page', 'fill-form']);
+    const prompt = await client.getPrompt({
+      name: 'audit-page',
+      arguments: { url: 'https://example.com' },
+    });
+    expect(prompt.messages[0]?.content).toMatchObject({ type: 'text' });
+    await client.close();
+  });
+
+  it('serves the current page as a resource', async () => {
+    const client = await connectClient();
+    const empty = await client.readResource({ uri: 'browser://current-page' });
+    expect(String(empty.contents[0]?.text)).toMatch(/No page available/);
+    await client.callTool({ name: 'open', arguments: { url: 'https://example.com' } });
+    const filled = await client.readResource({ uri: 'browser://current-page' });
+    expect(String(filled.contents[0]?.text)).toContain('Hello from the page');
     await client.close();
   });
 
@@ -59,7 +94,7 @@ describe('MCP server (in-memory round trip)', () => {
 
   it('returns tool errors for failing calls without crashing', async () => {
     const client = await connectClient();
-    const result = await client.callTool({ name: 'click', arguments: { selector: '#missing' } });
+    const result = await client.callTool({ name: 'click', arguments: { target: '#missing' } });
     expect(result.isError).toBe(true);
     await client.close();
   });
