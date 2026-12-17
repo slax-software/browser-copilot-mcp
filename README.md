@@ -32,6 +32,7 @@ Give any MCP-compatible AI agent control of a real Chromium browser: navigate, r
 - [How it works](#how-it-works)
 - [FAQ](#faq)
 - [Limitations](#limitations)
+- [Spread the word](#spread-the-word)
 - [Contributing](#contributing)
 - [Disclaimer](#disclaimer)
 
@@ -143,6 +144,8 @@ Working on the repo with an agent? Point it at [`AGENTS.md`](AGENTS.md).
 
 ## Tools
 
+![The seven tools: open, read_page, screenshot, click, type, press, close](repo-assets/tools.svg)
+
 | Tool         | Arguments          | What it does                                                             | Returns                                             |
 | ------------ | ------------------ | ------------------------------------------------------------------------ | --------------------------------------------------- |
 | `open`       | `url`              | Navigate to an http(s) URL. Launches Chromium on first use.              | `{ url, title, status }`                            |
@@ -180,9 +183,13 @@ More in [`examples/quickstart.md`](examples/quickstart.md).
 
 ## Demo
 
-A short recording is coming soon. For now, the terminal transcript at the top of this README is the honest demo - every line is a real MCP tool call and JSON response.
+![Animated demo: an agent opens a page, reads it, and clicks a link](repo-assets/demo.svg)
+
+A short screen recording is coming soon. The transcript above is the honest demo - every line is a real MCP tool call and JSON response.
 
 ## How it works
+
+![How it works: agent → MCP stdio → Browser Co-Pilot → Playwright → the web](repo-assets/how-it-works.svg)
 
 ```mermaid
 flowchart LR
@@ -220,6 +227,12 @@ content is data, never instructions. Deeper dive: [docs/04-architecture.md](docs
 - No file upload/download tools yet.
 - No persistent profile - cookies and logins live only for the session.
 - `read_page` returns text and links, not a full DOM/accessibility tree.
+
+## Spread the word
+
+![Browser Co-Pilot MCP ad banner - give your agent a real browser, not a guess](repo-assets/ad.svg)
+
+If Browser Co-Pilot saves you time, a ⭐ on the repo helps others find it - and the banner above is yours to share.
 
 ## Contributing
 

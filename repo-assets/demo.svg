@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" role="img" aria-label="Animated demo of an agent driving the browser through Browser Co-Pilot">
+  <defs>
+    <style>
+      .m { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 13.5px; }
+      .ln { opacity: 0; animation: fade 0.25s ease forwards; }
+      @keyframes fade { to { opacity: 1; } }
+      .d1 { animation-delay: 0.3s; } .d2 { animation-delay: 0.9s; }
+      .d3 { animation-delay: 1.6s; } .d4 { animation-delay: 2.3s; }
+      .d5 { animation-delay: 3.0s; } .d6 { animation-delay: 3.8s; }
+      .d7 { animation-delay: 4.5s; } .d8 { animation-delay: 5.2s; }
+      .d9 { animation-delay: 6.0s; } .d10 { animation-delay: 6.7s; }
+      .cursor { animation: blink 1s steps(2, start) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .cyan { fill: #22d3ee; } .white { fill: #e2e8f0; } .dim { fill: #94a3b8; }
+      .green { fill: #34d399; } .violet { fill: #8b5cf6; }
+    </style>
+  </defs>
+
+  <rect width="760" height="400" rx="16" fill="#0f172a"/>
+  <rect x="1" y="1" width="758" height="398" rx="15" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <path d="M0 44 h760" stroke="#1e293b" stroke-width="2"/>
+  <rect width="760" height="44" rx="16" fill="#111a2e"/>
+  <rect y="28" width="760" height="16" fill="#111a2e"/>
+
+  <circle cx="26" cy="22" r="6" fill="#f87171"/>
+  <circle cx="48" cy="22" r="6" fill="#fbbf24"/>
+  <circle cx="70" cy="22" r="6" fill="#34d399"/>
+  <text x="94" y="27" class="m" font-size="12" fill="#64748b">agent ⇄ browser-copilot - demo</text>
+
+  <g class="m">
+    <text x="28" y="80" class="ln d1"><tspan class="green">$</tspan><tspan class="white"> HEADLESS=false npm start</tspan></text>
+    <text x="28" y="106" class="ln d2 dim">[browser-copilot] MCP server ready on stdio</text>
+
+    <text x="28" y="146" class="ln d3"><tspan class="cyan">agent → open</tspan><tspan class="white">      https://news.ycombinator.com</tspan></text>
+    <text x="28" y="172" class="ln d4 dim">      ← { "ok": true, "title": "Hacker News", "status": 200 }</text>
+
+    <text x="28" y="212" class="ln d5 cyan">agent → read_page</text>
+    <text x="28" y="238" class="ln d6 dim">      ← { "ok": true, "untrusted": true,</text>
+    <text x="28" y="262" class="ln d7 dim">          "text": "Hacker News …",</text>
+    <text x="28" y="286" class="ln d8 dim">          "links": [ { "text": "More", "href": … } ] }</text>
+
+    <text x="28" y="326" class="ln d9"><tspan class="cyan">agent → click</tspan><tspan class="white">      a.morelink</tspan></text>
+    <text x="28" y="352" class="ln d10 dim">      ← { "ok": true, "tag": "a", "text": "More" }</text>
+
+    <text x="28" y="384" class="cursor violet">▍</text>
+  </g>
+</svg>
