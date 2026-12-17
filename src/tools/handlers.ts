@@ -5,7 +5,7 @@ import { errorResult, jsonResult } from '../lib/result.js';
 export interface ToolHandlers {
   open(args: { url: string }): Promise<CallToolResult>;
   readPage(): Promise<CallToolResult>;
-  screenshot(): Promise<CallToolResult>;
+  screenshot(args?: { fullPage?: boolean }): Promise<CallToolResult>;
   click(args: { selector: string }): Promise<CallToolResult>;
   type(args: { selector: string; text: string }): Promise<CallToolResult>;
   press(args: { key: string }): Promise<CallToolResult>;
@@ -30,9 +30,9 @@ export function createToolHandlers(controller: BrowserController): ToolHandlers 
         note: UNTRUSTED_CONTENT_NOTE,
       })),
 
-    screenshot: async () => {
+    screenshot: async ({ fullPage } = {}) => {
       try {
-        const shot = await controller.screenshot();
+        const shot = await controller.screenshot({ fullPage });
         const meta = await controller.pageMeta();
         return {
           content: [
@@ -45,6 +45,7 @@ export function createToolHandlers(controller: BrowserController): ToolHandlers 
                 ...meta,
                 mimeType: shot.mimeType,
                 bytes: shot.bytes,
+                fullPage: fullPage ?? false,
               }),
             },
           ],

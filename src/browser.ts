@@ -19,6 +19,12 @@ export interface NavigationResult extends PageInfo {
 export interface ReadPageResult extends PageInfo {
   text: string;
   truncated: boolean;
+  links: PageLink[];
+}
+
+export interface PageLink {
+  text: string;
+  href: string;
 }
 
 export interface ScreenshotResult {
@@ -104,12 +110,20 @@ export class BrowserController {
 
   async readPage(): Promise<ReadPageResult> {
     const page = this.requirePage();
-    const text = await page.evaluate(() => document.body?.innerText ?? '');
+    const { text, links } = await page.evaluate(() => {
+      const text = document.body?.innerText ?? '';
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href]'))
+        .map((a) => ({ text: (a.textContent ?? '').trim().slice(0, 120), href: a.href }))
+        .filter((link) => link.text.length > 0)
+        .slice(0, 100);
+      return { text, links };
+    });
     const truncated = text.length > MAX_PAGE_TEXT_LENGTH;
     return {
       ...(await this.pageInfo(page)),
       text: truncated ? `${text.slice(0, MAX_PAGE_TEXT_LENGTH)}\n… [truncated]` : text,
       truncated,
+      links,
     };
   }
 
@@ -117,9 +131,9 @@ export class BrowserController {
     return this.pageInfo(this.requirePage());
   }
 
-  async screenshot(): Promise<ScreenshotResult> {
+  async screenshot(options: { fullPage?: boolean } = {}): Promise<ScreenshotResult> {
     const page = this.requirePage();
-    const buffer = await page.screenshot({ type: 'png' });
+    const buffer = await page.screenshot({ type: 'png', fullPage: options.fullPage ?? false });
     return { data: buffer.toString('base64'), mimeType: 'image/png', bytes: buffer.byteLength };
   }
 
@@ -163,6 +177,10 @@ export class BrowserController {
     }
     this.page = await this.browser.newPage();
     this.page.setDefaultTimeout(this.defaultTimeoutMs);
+    // Auto-dismiss JS dialogs (alert/confirm/prompt) so actions never hang.
+    this.page.on('dialog', (dialog) => {
+      void dialog.dismiss().catch(() => {});
+    });
     return this.page;
   }
 
