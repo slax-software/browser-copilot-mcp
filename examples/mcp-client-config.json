@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "browser-copilot": {
+      "command": "node",
+      "args": ["/absolute/path/to/browser-copilot-mcp/dist/index.js"],
+      "env": {
+        "HEADLESS": "true"
+      }
+    }
+  }
+}
