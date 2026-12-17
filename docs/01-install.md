@@ -20,10 +20,12 @@ Then point your MCP client at `dist/index.js` - see [03-clients](03-clients.md).
 
 ## Environment variables
 
-| Variable             | Default | Description                                     |
-| -------------------- | ------- | ----------------------------------------------- |
-| `HEADLESS`           | `true`  | `false` shows the browser window while it runs. |
-| `BROWSER_TIMEOUT_MS` | `15000` | Timeout for navigation and element actions.     |
+| Variable                | Default | Description                                       |
+| ----------------------- | ------- | ------------------------------------------------- |
+| `HEADLESS`              | `true`  | `false` shows the browser window while it runs.   |
+| `BROWSER_TIMEOUT_MS`    | `15000` | Timeout for navigation and element actions.       |
+| `ALLOW_PRIVATE_NETWORK` | `false` | `true` permits localhost/LAN URLs.                |
+| `BROWSER_CHANNEL`       | –       | `chrome` or `msedge` to use an installed browser. |
 
 Set them in your client config's `env` block, or when running manually:
 

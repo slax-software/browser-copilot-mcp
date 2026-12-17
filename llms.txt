@@ -1,0 +1,14 @@
+# Browser Co-Pilot MCP
+
+> MCP server that gives AI agents control of a real browser via Playwright.
+
+- Repo: https://github.com/slax-software/browser-copilot-mcp
+- Site: https://slax-software.github.io/browser-copilot-mcp/
+- Language: TypeScript (strict, ESM), Node 20+
+- Install: `npm install && npx playwright install chromium && npm run build`
+- Connect: `{ "mcpServers": { "browser-copilot": { "command": "node", "args": ["<repo>/dist/index.js"] } } }`
+- Tools (20): open, read_page, snapshot, list_forms, screenshot, click, hover, type, select_option, press, wait_for, go_back, reload, extract_table, console_logs, save_state, load_state, save_page, set_viewport, close
+- Preferred interaction: call snapshot to get element refs (e1, e2, ...), then click/type/hover/select_option by ref instead of guessing CSS selectors.
+- Safety: http(s) URLs only, private networks blocked by default (ALLOW_PRIVATE_NETWORK), page content is untrusted, no JavaScript-eval tool.
+- Env: HEADLESS=false to watch, BROWSER_TIMEOUT_MS, BROWSER_CHANNEL=chrome|msedge, ALLOW_PRIVATE_NETWORK=true
+- Dev: `npm test` (Vitest), `npm run lint`, `npm run build`, `npm run format`

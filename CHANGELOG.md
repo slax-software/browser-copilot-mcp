@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-17
+
+### Added
+
+- Ref-based targeting: `snapshot` returns an accessibility-style outline with
+  refs (e1, e2, …) and every targeting tool accepts refs or CSS selectors.
+- New tools: `snapshot`, `list_forms`, `hover`, `select_option`, `wait_for`,
+  `go_back`, `reload`, `extract_table`, `console_logs`, `save_state`,
+  `load_state`, `save_page`, `set_viewport` - 20 tools in total.
+- `type` gained `slowly` for keystroke-by-keystroke input, and `screenshot`
+  can capture a single element.
+- Popup adoption: clicks that open a new page switch the agent to it.
+- Console, page-error and dialog capture (dialogs stay auto-dismissed but are recorded).
+- MCP prompts (`audit-page`, `fill-form`) and the `browser://current-page` resource.
+- `ALLOW_PRIVATE_NETWORK` (private-network URLs are blocked by default) and
+  `BROWSER_CHANNEL` (use an installed Chrome/Edge).
+- `llms.txt`, a real-browser e2e CI job, coverage thresholds, and a release
+  workflow with npm trusted publishing plus GHCR image publishing.
+
+### Changed
+
+- `click`, `type`, `hover` and `select_option` take `target` (ref or selector)
+  instead of `selector`.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

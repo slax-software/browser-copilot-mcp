@@ -54,6 +54,13 @@ Keep commits small and focused – CI runs on every push and PR.
 3. Update `README.md` / `CHANGELOG.md` if user-visible behavior changed.
 4. Open the PR with a clear description and link any related issue.
 
+## Releases
+
+Maintainers only: pushing a `v*` tag triggers [release.yml](.github/workflows/release.yml),
+which publishes to npm via trusted publishing (OIDC – no stored token) and
+pushes the Docker image to GHCR. Bump the version in `package.json` and
+`src/server.ts` first, and update `CHANGELOG.md`.
+
 ## Reporting bugs
 
 Open an issue with your Node version, OS, the client you use, and the exact

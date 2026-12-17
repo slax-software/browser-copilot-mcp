@@ -22,12 +22,13 @@ flowchart LR
 
 ## Request lifecycle
 
-1. The MCP client calls a tool, e.g. `open` with `{ url }`.
+1. The MCP client calls a tool, e.g. `click` with `{ target }`.
 2. The SDK validates the arguments against the zod schema in `server.ts`.
 3. `handlers.ts` invokes the matching `BrowserController` method.
-4. The controller launches Chromium on first use (`chromium.launch`), reuses
-   the page afterwards, and enforces the http/https URL policy.
-5. The handler wraps the outcome as JSON text content, or as an error result
+4. The controller launches Chromium on first use (`chromium.launch`), creates
+   one context and page, and enforces the http/https + private-network policy.
+5. Targets resolve either as `data-bcp-ref` refs (from `snapshot`) or CSS selectors.
+6. The handler wraps the outcome as JSON text content, or as an error result
    (`isError: true`) instead of an exception.
 
 ## Design decisions

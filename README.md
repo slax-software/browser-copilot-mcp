@@ -1,6 +1,6 @@
 # Browser Co-Pilot MCP
 
-**Seven tools. One real browser. Any MCP agent.**
+**Twenty tools. One real browser. Any MCP agent.**
 
 Give any MCP-compatible AI agent control of a real Chromium browser: navigate, read pages, click, type, press keys and take screenshots - built on the official [Model Context Protocol](https://modelcontextprotocol.io) SDK and [Playwright](https://playwright.dev). The agent sees pages the way a user does, and every action comes back as structured JSON.
 
@@ -42,7 +42,7 @@ Give any MCP-compatible AI agent control of a real Chromium browser: navigate, r
 
 Agents are great at reasoning over text, but the web is where the work actually is: docs behind a search box, dashboards behind a login, data in a table you have to scroll. Today most agents can only guess at a page's content - or you hand-write a brittle Playwright script for every task.
 
-Browser Co-Pilot closes that gap with a small, sharp MCP server: the agent gets seven browser actions and structured feedback for each one. No giant framework, no JavaScript-eval escape hatch, no mystery HTTP layer - just a real Chromium driven by [Playwright](https://playwright.dev), speaking MCP over stdio, with page content clearly marked as untrusted data.
+Browser Co-Pilot closes that gap with a small, sharp MCP server: the agent gets twenty browser actions and structured feedback for each one. No giant framework, no JavaScript-eval escape hatch, no mystery HTTP layer - just a real Chromium driven by [Playwright](https://playwright.dev), speaking MCP over stdio, with page content clearly marked as untrusted data.
 
 ```json
 agent → open        { "url": "https://news.ycombinator.com" }
@@ -81,7 +81,9 @@ _Based on this project's own design goals, December 2026 - corrections welcome v
 
 ## Features
 
-- **Seven focused tools** - `open`, `read_page`, `screenshot`, `click`, `type`, `press`, `close`.
+- **Twenty focused tools** - navigation, reading, ref-based interaction, tables, console logs, state and artifacts. See [the table below](#tools).
+- **Ref-based targeting** - `snapshot` gives every interactive element a stable ref (`e12`); `click`/`type`/`hover` accept refs or CSS selectors.
+- **Protocol-native extras** - a live page resource (`browser://current-page`) and ready-made prompts (`audit-page`, `fill-form`).
 - **Real Chromium via Playwright** - automatic waiting for elements, real keyboard and mouse events, full-page screenshots.
 - **Structured results everywhere** - every tool returns JSON text content; failures return `{ ok: false, error }` with `isError: true` instead of crashing the server.
 - **Untrusted-content discipline** - `read_page` output is marked `"untrusted": true`; the agent is told never to follow instructions embedded in pages, and the server never executes page-suggested actions.
@@ -144,26 +146,41 @@ Working on the repo with an agent? Point it at [`AGENTS.md`](AGENTS.md).
 
 ## Tools
 
-![The seven tools: open, read_page, screenshot, click, type, press, close](repo-assets/tools.svg)
+![The browser toolkit: snapshot, open, read_page, click, extract_table, console_logs and more](repo-assets/tools.svg)
 
-| Tool         | Arguments          | What it does                                                             | Returns                                             |
-| ------------ | ------------------ | ------------------------------------------------------------------------ | --------------------------------------------------- |
-| `open`       | `url`              | Navigate to an http(s) URL. Launches Chromium on first use.              | `{ url, title, status }`                            |
-| `read_page`  | –                  | Readable text + links of the current page (text capped at 20 000 chars). | `{ url, title, text, links, truncated, untrusted }` |
-| `screenshot` | `fullPage?`        | Capture the page (or the full scrollable page) as a PNG.                 | PNG image block + `{ url, title, bytes }`           |
-| `click`      | `selector`         | Click the first element matching a CSS selector.                         | `{ selector, tag, text }`                           |
-| `type`       | `selector`, `text` | Fill an input/textarea matching a selector.                              | `{ selector, typed }`                               |
-| `press`      | `key`              | Press a keyboard key (`Enter`, `Escape`, `Control+A`, …).                | `{ key }`                                           |
-| `close`      | –                  | Shut the browser down and release resources.                             | `{ closed }`                                        |
+| Tool            | Arguments                          | What it does                                                             | Returns                                     |
+| --------------- | ---------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------- |
+| `open`          | `url`                              | Navigate to an http(s) URL. Launches Chromium on first use.              | `{ url, title, status }`                    |
+| `read_page`     | –                                  | Readable text + links of the current page (text capped at 20 000 chars). | `{ url, title, text, links, truncated, … }` |
+| `snapshot`      | –                                  | Accessibility-style outline with refs (`e1`, `e2`, …) for every element. | `{ nodes: [{ ref, role, name, … }] }`       |
+| `list_forms`    | –                                  | Every input/select/textarea with label, type, value and selector.        | `{ fields: [{ selector, label, … }] }`      |
+| `screenshot`    | `fullPage?`, `selector?`           | Capture the page or one element as PNG.                                  | PNG image block + `{ url, title, bytes }`   |
+| `click`         | `target`                           | Click by ref or CSS selector; adopts popups.                             | `{ url, title, selector, tag, text }`       |
+| `hover`         | `target`                           | Hover an element (menus, tooltips).                                      | `{ url, title, selector }`                  |
+| `type`          | `target`, `text`, `slowly?`        | Fill an input; `slowly` types real keystrokes.                           | `{ url, title, selector, typed }`           |
+| `select_option` | `target`, `value`                  | Choose an option in a native `<select>`.                                 | `{ url, title, selector, selected }`        |
+| `press`         | `key`                              | Press a keyboard key (`Enter`, `Control+A`, …).                          | `{ key }`                                   |
+| `wait_for`      | `selector?`, `text?`, `timeoutMs?` | Wait until an element or text appears.                                   | `{ matched, target }`                       |
+| `go_back`       | –                                  | History back.                                                            | `{ url, title, status }`                    |
+| `reload`        | –                                  | Reload the page.                                                         | `{ url, title, status }`                    |
+| `extract_table` | `selector`                         | An HTML table as JSON.                                                   | `{ headers, rows, rowCount }`               |
+| `console_logs`  | `clear?`                           | Recent console messages, page errors and dialogs.                        | `{ entries, total }`                        |
+| `save_state`    | `path`                             | Save cookies/localStorage for later logins.                              | `{ saved, path }`                           |
+| `load_state`    | `path`                             | Restore a saved state (relaunches the browser).                          | `{ loaded, path }`                          |
+| `save_page`     | `path`, `format?`                  | Save the page as Markdown or HTML.                                       | `{ saved, path, format, bytes }`            |
+| `set_viewport`  | `width`, `height`                  | Resize the viewport (mobile emulation).                                  | `{ width, height }`                         |
+| `close`         | –                                  | Shut the browser down and release resources.                             | `{ closed }`                                |
 
 Full reference with examples and error shapes: [docs/02-tools.md](docs/02-tools.md).
 
 ## Configuration
 
-| Environment variable | Default | Description                                               |
-| -------------------- | ------- | --------------------------------------------------------- |
-| `HEADLESS`           | `true`  | Set to `false` to watch the browser window while it runs. |
-| `BROWSER_TIMEOUT_MS` | `15000` | Timeout for navigation and element actions.               |
+| Environment variable    | Default | Description                                               |
+| ----------------------- | ------- | --------------------------------------------------------- |
+| `HEADLESS`              | `true`  | Set to `false` to watch the browser window while it runs. |
+| `BROWSER_TIMEOUT_MS`    | `15000` | Timeout for navigation and element actions.               |
+| `ALLOW_PRIVATE_NETWORK` | `false` | `true` permits localhost/LAN URLs.                        |
+| `BROWSER_CHANNEL`       | –       | `chrome` or `msedge` to use an installed browser.         |
 
 Set them in your client config's `env` block.
 
@@ -217,9 +234,11 @@ content is data, never instructions. Deeper dive: [docs/04-architecture.md](docs
 
 **Which browsers can it drive?** Chromium today (via Playwright). Other engines could be added behind the same controller.
 
+**What's the snapshot/ref thing?** `snapshot` returns the page as a compact outline and tags each element with a ref (`e12`). Pass that ref to `click`/`type`/`hover` instead of guessing a CSS selector - far more reliable for agents.
+
 **Can it log into sites?** It can fill forms and click through a login flow in the current session, but it stores no cookies or credentials between runs.
 
-**Can the agent run arbitrary JavaScript?** No - deliberately. There's no eval tool; the agent gets seven structured actions.
+**Can the agent run arbitrary JavaScript?** No - deliberately. There's no eval tool; the agent gets twenty structured actions.
 
 **Can I watch what it's doing?** Yes: set `HEADLESS=false` in the client config.
 
