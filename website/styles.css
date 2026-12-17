@@ -824,6 +824,72 @@ blockquote {
   font-size: 1.02rem;
 }
 
+/* builder */
+
+.builder {
+  margin-top: 2.4rem;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.4rem;
+}
+
+.builder-head h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.02rem;
+}
+
+.builder-head p {
+  margin: 0 0 1rem;
+}
+
+.builder-controls {
+  display: flex;
+  gap: 1.2rem;
+  align-items: end;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.builder-field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--dim);
+  flex: 1;
+  min-width: 260px;
+}
+
+.builder-field input {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+}
+
+.builder-field input:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+
+.builder-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  padding-bottom: 0.55rem;
+  cursor: pointer;
+}
+
+.builder-check input {
+  accent-color: var(--cyan);
+}
+
 /* share */
 
 .share img {

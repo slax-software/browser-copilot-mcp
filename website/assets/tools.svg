@@ -16,7 +16,7 @@
   <rect width="900" height="300" rx="18" fill="#0b1220"/>
   <rect x="1" y="1" width="898" height="298" rx="17" fill="none" stroke="#1e293b" stroke-width="2"/>
 
-  <text x="40" y="52" class="t" font-size="22" font-weight="700" fill="#f1f5f9">Seven tools, one browser</text>
+  <text x="40" y="52" class="t" font-size="22" font-weight="700" fill="#f1f5f9">A full browser toolkit</text>
   <text x="40" y="76" class="t" font-size="13" fill="#94a3b8">Everything an MCP agent needs to drive a page - nothing it doesn't.</text>
 
   <!-- row 1 -->

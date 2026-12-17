@@ -40,7 +40,7 @@
   <text x="80" y="460" class="t" font-size="72" font-weight="800" fill="#f8fafc" letter-spacing="-2">not a guess.</text>
 
   <!-- sub -->
-  <text x="80" y="512" class="t" font-size="24" fill="#94a3b8">Seven tools · One Chromium · Any MCP client · Open source (MIT)</text>
+  <text x="80" y="512" class="t" font-size="24" fill="#94a3b8">20 tools · One Chromium · Any MCP client · Open source (MIT)</text>
 
   <!-- install pill -->
   <g transform="translate(80, 546)">

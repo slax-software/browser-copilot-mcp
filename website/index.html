@@ -61,7 +61,7 @@
             <p class="eyebrow"><span class="dot"></span> MCP server · TypeScript · Playwright</p>
             <h1>Give your AI agent a <span class="grad">real browser</span>.</h1>
             <p class="lead">
-              Seven tools - open, read, click, type, press, screenshot, close - over plain MCP
+              Twenty tools - snapshot, open, read, click, type, extract, save state - over plain MCP
               stdio. Structured JSON in, structured JSON out. Safe by design: http(s) only,
               untrusted page content flagged, no JavaScript-eval escape hatch.
             </p>
@@ -104,8 +104,8 @@
 
         <div class="container">
           <div class="stats">
-            <div><strong>7</strong><span>tools</span></div>
-            <div><strong>29</strong><span>tests</span></div>
+            <div><strong>20</strong><span>tools</span></div>
+            <div><strong>56</strong><span>tests</span></div>
             <div><strong>0</strong><span>eval tools</span></div>
             <div><strong>100%</strong><span>TypeScript strict</span></div>
             <div><strong>MIT</strong><span>licensed</span></div>
@@ -150,10 +150,10 @@
                   <path d="M12 14l4-2-4-2" />
                 </svg>
               </div>
-              <h3>Seven focused tools</h3>
+              <h3>Twenty focused tools</h3>
               <p>
-                open, read_page, screenshot, click, type, press and close. Enough to actually use
-                the web, small enough to reason about.
+                snapshot, open, read_page, click, type, extract_table, console_logs, save_state and
+                more. Enough to actually use the web, small enough to reason about.
               </p>
             </article>
             <article class="card">
@@ -285,17 +285,38 @@
       <section class="section" id="tools">
         <div class="container">
           <p class="kicker">API</p>
-          <h2>The seven tools</h2>
+          <h2>The full toolkit</h2>
           <p class="section-sub">Pick a tool - see exactly what goes in and what comes out.</p>
 
           <div class="explorer">
             <div class="tabs" role="tablist" aria-label="Browser tools">
+              <button role="tab" data-tool="snapshot" aria-selected="false">snapshot</button>
               <button role="tab" data-tool="open" aria-selected="true">open</button>
               <button role="tab" data-tool="read_page" aria-selected="false">read_page</button>
+              <button role="tab" data-tool="list_forms" aria-selected="false">list_forms</button>
               <button role="tab" data-tool="screenshot" aria-selected="false">screenshot</button>
               <button role="tab" data-tool="click" aria-selected="false">click</button>
+              <button role="tab" data-tool="hover" aria-selected="false">hover</button>
               <button role="tab" data-tool="type" aria-selected="false">type</button>
+              <button role="tab" data-tool="select_option" aria-selected="false">
+                select_option
+              </button>
               <button role="tab" data-tool="press" aria-selected="false">press</button>
+              <button role="tab" data-tool="wait_for" aria-selected="false">wait_for</button>
+              <button role="tab" data-tool="go_back" aria-selected="false">go_back</button>
+              <button role="tab" data-tool="reload" aria-selected="false">reload</button>
+              <button role="tab" data-tool="extract_table" aria-selected="false">
+                extract_table
+              </button>
+              <button role="tab" data-tool="console_logs" aria-selected="false">
+                console_logs
+              </button>
+              <button role="tab" data-tool="save_state" aria-selected="false">save_state</button>
+              <button role="tab" data-tool="load_state" aria-selected="false">load_state</button>
+              <button role="tab" data-tool="save_page" aria-selected="false">save_page</button>
+              <button role="tab" data-tool="set_viewport" aria-selected="false">
+                set_viewport
+              </button>
               <button role="tab" data-tool="close" aria-selected="false">close</button>
             </div>
             <div class="explorer-panel">
@@ -426,6 +447,32 @@ npm run build</code></pre>
             </div>
           </div>
 
+          <div class="builder">
+            <div class="builder-head">
+              <h3>Build your client config</h3>
+              <p class="muted">
+                Type the path where you cloned the repo and the exact JSON appears.
+              </p>
+            </div>
+            <div class="builder-controls">
+              <label class="builder-field"
+                >Repo path
+                <input
+                  id="builder-path"
+                  type="text"
+                  value="C:\tools\browser-copilot-mcp"
+                  spellcheck="false"
+                />
+              </label>
+              <label class="builder-check">
+                <input id="builder-headless" type="checkbox" checked /> Headless
+              </label>
+            </div>
+            <pre
+              class="code"
+            ><button class="copy" id="builder-copy">Copy</button><code id="builder-output"></code></pre>
+          </div>
+
           <div class="agent-prompt">
             <div class="agent-prompt-head">
               <h3>Or let an agent set it up for you</h3>
@@ -549,7 +596,7 @@ npm run build</code></pre>
           </details>
           <details>
             <summary>Can the agent run arbitrary JavaScript?</summary>
-            <p>No, deliberately. It gets seven structured actions instead of an eval tool.</p>
+            <p>No, deliberately. It gets twenty structured actions instead of an eval tool.</p>
           </details>
           <details>
             <summary>Is it safe to browse untrusted sites?</summary>
