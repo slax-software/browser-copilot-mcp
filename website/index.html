@@ -14,6 +14,10 @@
       content="Give any MCP-compatible AI agent control of a real browser."
     />
     <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://slax-software.github.io/browser-copilot-mcp/assets/ad.svg"
+    />
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -70,31 +74,24 @@
             </div>
             <div class="cta-row">
               <a class="btn btn-primary" href="#quickstart">Get started</a>
+              <a
+                class="btn btn-star"
+                href="https://github.com/slax-software/browser-copilot-mcp/stargazers"
+                >★ Star on GitHub</a
+              >
               <a class="btn btn-ghost" href="https://github.com/slax-software/browser-copilot-mcp"
                 >View on GitHub</a
               >
             </div>
           </div>
 
-          <div class="terminal" aria-hidden="true">
-            <div class="terminal-bar">
-              <span class="tl red"></span><span class="tl yellow"></span
-              ><span class="tl green"></span>
-              <span class="terminal-title">agent ⇄ browser-copilot</span>
-            </div>
-            <pre
-              class="terminal-body"
-            ><span class="c-cyan">agent → open</span>      { "url": "https://news.ycombinator.com" }
-<span class="c-dim">      ← { "ok": true, "title": "Hacker News", "status": 200 }</span>
-
-<span class="c-cyan">agent → read_page</span>
-<span class="c-dim">      ← { "ok": true, "untrusted": true, "text": "Hacker News …",</span>
-<span class="c-dim">          "links": [ { "text": "More", "href": "…" } ] }</span>
-
-<span class="c-cyan">agent → click</span>     { "selector": "a.morelink" }
-<span class="c-dim">      ← { "ok": true, "tag": "a", "text": "More" }</span>
-
-<span class="c-violet">▍</span></pre>
+          <div class="hero-demo">
+            <img
+              src="assets/demo.svg"
+              alt="Animated demo: an agent opens a page, reads it, and clicks a link through Browser Co-Pilot"
+              width="760"
+              height="400"
+            />
           </div>
         </div>
       </section>
@@ -230,6 +227,22 @@
                 ESLint + Prettier, CI on Node 20 and 22.
               </p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section" id="how">
+        <div class="container">
+          <h2>How it works</h2>
+          <p class="section-sub">Your agent talks MCP over stdio - the server drives Chromium.</p>
+          <div class="diagram">
+            <img
+              src="assets/how-it-works.svg"
+              alt="AI agent → MCP over stdio → Browser Co-Pilot server → Playwright → the web"
+              width="1100"
+              height="280"
+            />
           </div>
         </div>
       </section>

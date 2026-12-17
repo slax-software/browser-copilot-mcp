@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Browser Co-Pilot MCP ad - give your agent a browser, not a guess">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.2" cy="0.1" r="0.8">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#0b1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.95" cy="0.9" r="0.7">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#0b1220" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .t { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+      .m { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0b1220"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <!-- logo -->
+  <g transform="translate(80, 64) scale(0.4)">
+    <rect x="8" y="8" width="240" height="240" rx="56" fill="#111a2e"/>
+    <rect x="48" y="64" width="160" height="128" rx="16" fill="none" stroke="#334155" stroke-width="8"/>
+    <line x1="52" y1="96" x2="204" y2="96" stroke="#334155" stroke-width="8"/>
+    <circle cx="70" cy="80" r="5" fill="#f87171"/>
+    <circle cx="88" cy="80" r="5" fill="#fbbf24"/>
+    <circle cx="106" cy="80" r="5" fill="#34d399"/>
+    <path d="M128 108 L158 148 L128 138 L98 148 Z" fill="url(#g)"/>
+  </g>
+  <text x="196" y="122" class="t" font-size="30" font-weight="700" fill="#f1f5f9">Browser Co-Pilot <tspan fill="#22d3ee">MCP</tspan></text>
+
+  <!-- headline -->
+  <text x="80" y="292" class="t" font-size="72" font-weight="800" fill="#f8fafc" letter-spacing="-2">Give your agent</text>
+  <text x="80" y="376" class="t" font-size="72" font-weight="800" letter-spacing="-2"><tspan fill="#f8fafc">a </tspan><tspan fill="url(#g)">real browser</tspan><tspan fill="#f8fafc">,</tspan></text>
+  <text x="80" y="460" class="t" font-size="72" font-weight="800" fill="#f8fafc" letter-spacing="-2">not a guess.</text>
+
+  <!-- sub -->
+  <text x="80" y="512" class="t" font-size="24" fill="#94a3b8">Seven tools · One Chromium · Any MCP client · Open source (MIT)</text>
+
+  <!-- install pill -->
+  <g transform="translate(80, 546)">
+    <rect width="560" height="52" rx="26" fill="#0f172a" stroke="#24324a" stroke-width="1.5"/>
+    <text x="28" y="33" class="m" font-size="17"><tspan fill="#22d3ee">$</tspan><tspan fill="#e2e8f0"> npm install &amp;&amp; npx playwright install chromium</tspan></text>
+  </g>
+
+  <!-- url -->
+  <text x="1120" y="590" text-anchor="end" class="m" font-size="16" fill="#64748b">github.com/slax-software/browser-copilot-mcp</text>
+
+  <!-- bracket deco -->
+  <path d="M1080 180 h40 v40 M1120 220 h-40 v-40" fill="none" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="2"/>
+</svg>

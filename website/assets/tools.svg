@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="The seven Browser Co-Pilot tools">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <style>
+      .t { font-family: 'Segoe UI', system-ui, sans-serif; }
+      .m { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; }
+      .chip { fill: #111a2e; stroke: #24324a; }
+      .name { fill: #e2e8f0; font-size: 16px; font-weight: 700; }
+      .desc { fill: #94a3b8; font-size: 11px; }
+    </style>
+  </defs>
+
+  <rect width="900" height="300" rx="18" fill="#0b1220"/>
+  <rect x="1" y="1" width="898" height="298" rx="17" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <text x="40" y="52" class="t" font-size="22" font-weight="700" fill="#f1f5f9">Seven tools, one browser</text>
+  <text x="40" y="76" class="t" font-size="13" fill="#94a3b8">Everything an MCP agent needs to drive a page - nothing it doesn't.</text>
+
+  <!-- row 1 -->
+  <g transform="translate(40, 100)">
+    <rect class="chip" width="188" height="64" rx="12"/>
+    <circle cx="28" cy="32" r="12" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+    <path d="M24 32h8M28 28l4 4-4 4" stroke="url(#g)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="52" y="30" class="m name">open</text>
+    <text x="52" y="48" class="m desc">url</text>
+  </g>
+  <g transform="translate(244, 100)">
+    <rect class="chip" width="188" height="64" rx="12"/>
+    <path d="M18 22h20v18H18zM18 22l10 8 10-8" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="52" y="30" class="m name">read_page</text>
+    <text x="52" y="48" class="m desc">text + links</text>
+  </g>
+  <g transform="translate(448, 100)">
+    <rect class="chip" width="188" height="64" rx="12"/>
+    <rect x="18" y="20" width="22" height="16" rx="3" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+    <circle cx="29" cy="28" r="4" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+    <text x="52" y="30" class="m name">screenshot</text>
+    <text x="52" y="48" class="m desc">fullPage?</text>
+  </g>
+  <g transform="translate(652, 100)">
+    <rect class="chip" width="188" height="64" rx="12"/>
+    <path d="M22 26l6 6-10 10-6-6zM28 32l8-8 8 8-8 8" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="52" y="30" class="m name">click</text>
+    <text x="52" y="48" class="m desc">selector</text>
+  </g>
+
+  <!-- row 2 -->
+  <g transform="translate(40, 180)">
+    <rect class="chip" width="188" height="64" rx="12"/>
+    <rect x="18" y="24" width="22" height="12" rx="2" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+    <path d="M23 30h12" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="52" y="30" class="m name">type</text>
+    <text x="52" y="48" class="m desc">selector, text</text>
+  </g>
+  <g transform="translate(244, 180)">
+    <rect class="chip" width="188" height="64" rx="12"/>
+    <rect x="17" y="22" width="22" height="16" rx="3" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+    <path d="M22 27h6M22 31h9" stroke="url(#g)" stroke-width="2" stroke-linecap="round"/>
+    <text x="52" y="30" class="m name">press</text>
+    <text x="52" y="48" class="m desc">key</text>
+  </g>
+  <g transform="translate(448, 180)">
+    <rect class="chip" width="188" height="64" rx="12"/>
+    <path d="M22 26l16 6-16 6 4-6z" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="52" y="30" class="m name">close</text>
+    <text x="52" y="48" class="m desc">shut it down</text>
+  </g>
+  <g transform="translate(652, 180)">
+    <rect width="188" height="64" rx="12" fill="#0f172a" stroke="#24324a" stroke-dasharray="4 4"/>
+    <text x="94" y="31" text-anchor="middle" class="t" font-size="12" fill="#64748b">No eval tool.</text>
+    <text x="94" y="47" text-anchor="middle" class="t" font-size="12" fill="#64748b">By design.</text>
+  </g>
+
+  <text x="40" y="276" class="t" font-size="11" fill="#475569">Every tool returns structured JSON - failures come back as errors, never crashes.</text>
+</svg>
