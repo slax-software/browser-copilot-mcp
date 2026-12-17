@@ -1,9 +1,20 @@
 #!/usr/bin/env node
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { BrowserController } from './browser.js';
-import { createServer } from './server.js';
+import { parseCliArgs, USAGE } from './cli.js';
+import { createServer, SERVER_VERSION } from './server.js';
 
 // NOTE: stdout is reserved for the MCP protocol. All logging goes to stderr.
+const action = parseCliArgs(process.argv.slice(2));
+if (action === 'help') {
+  console.log(USAGE);
+  process.exit(0);
+}
+if (action === 'version') {
+  console.log(`browser-copilot-mcp ${SERVER_VERSION}`);
+  process.exit(0);
+}
+
 const controller = BrowserController.fromEnv();
 const server = createServer(controller);
 
