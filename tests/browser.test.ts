@@ -127,6 +127,18 @@ describe('BrowserController', () => {
     expect(launchMock).toHaveBeenCalledTimes(2);
   });
 
+  it('recovers when the browser disconnects', async () => {
+    const { controller, browser } = setup();
+    await controller.open('https://example.com');
+    const disconnect = browser.on.mock.calls.find(([event]) => event === 'disconnected')?.[1] as
+      (() => void) | undefined;
+    expect(disconnect).toBeTypeOf('function');
+    disconnect?.();
+    expect(controller.isOpen).toBe(false);
+    await controller.open('https://example.com');
+    expect(launchMock).toHaveBeenCalledTimes(2);
+  });
+
   it('honours HEADLESS=false from the environment', async () => {
     const { page } = createFakePage();
     const { browser } = createFakeBrowser(page);

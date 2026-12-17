@@ -174,6 +174,12 @@ export class BrowserController {
     }
     if (!this.browser || !this.browser.isConnected()) {
       this.browser = await chromium.launch({ headless: this.headless });
+      // If Chromium crashes or is killed, drop the handles so the next call
+      // relaunches cleanly instead of failing forever.
+      this.browser.on('disconnected', () => {
+        this.browser = null;
+        this.page = null;
+      });
     }
     this.page = await this.browser.newPage();
     this.page.setDefaultTimeout(this.defaultTimeoutMs);

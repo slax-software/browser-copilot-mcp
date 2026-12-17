@@ -65,6 +65,7 @@ export interface FakeBrowserMocks {
   newPage: ReturnType<typeof vi.fn>;
   close: ReturnType<typeof vi.fn>;
   isConnected: ReturnType<typeof vi.fn>;
+  on: ReturnType<typeof vi.fn>;
 }
 
 export function createFakeBrowser(page: Page): {
@@ -75,6 +76,7 @@ export function createFakeBrowser(page: Page): {
     newPage: vi.fn().mockResolvedValue(page),
     close: vi.fn().mockResolvedValue(undefined),
     isConnected: vi.fn().mockReturnValue(true),
+    on: vi.fn(),
   };
   return { browser: mocks as unknown as Browser, mocks };
 }
