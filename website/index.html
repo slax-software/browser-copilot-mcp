@@ -24,6 +24,12 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <div class="aurora" aria-hidden="true">
+      <span class="a1"></span>
+      <span class="a2"></span>
+      <span class="a3"></span>
+    </div>
+
     <header class="nav">
       <div class="container nav-inner">
         <a class="brand" href="#top">
@@ -80,12 +86,13 @@
                 >★ Star on GitHub</a
               >
               <a class="btn btn-ghost" href="https://github.com/slax-software/browser-copilot-mcp"
-                >View on GitHub</a
+                >View source</a
               >
             </div>
           </div>
 
           <div class="hero-demo">
+            <div class="hero-demo-glow" aria-hidden="true"></div>
             <img
               src="assets/demo.svg"
               alt="Animated demo: an agent opens a page, reads it, and clicks a link through Browser Co-Pilot"
@@ -94,11 +101,37 @@
             />
           </div>
         </div>
+
+        <div class="container">
+          <div class="stats">
+            <div><strong>7</strong><span>tools</span></div>
+            <div><strong>29</strong><span>tests</span></div>
+            <div><strong>0</strong><span>eval tools</span></div>
+            <div><strong>100%</strong><span>TypeScript strict</span></div>
+            <div><strong>MIT</strong><span>licensed</span></div>
+          </div>
+        </div>
       </section>
+
+      <!-- Marquee -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>MCP</span><span>·</span><span>Playwright</span><span>·</span><span>TypeScript</span
+          ><span>·</span><span>Vitest</span><span>·</span><span>zod</span><span>·</span
+          ><span>Docker</span><span>·</span><span>ESLint</span><span>·</span><span>Prettier</span
+          ><span>·</span><span>GitHub Actions</span><span>·</span><span>Node 20+</span
+          ><span>·</span> <span>MCP</span><span>·</span><span>Playwright</span><span>·</span
+          ><span>TypeScript</span><span>·</span><span>Vitest</span><span>·</span><span>zod</span
+          ><span>·</span><span>Docker</span><span>·</span><span>ESLint</span><span>·</span
+          ><span>Prettier</span><span>·</span><span>GitHub Actions</span><span>·</span
+          ><span>Node 20+</span><span>·</span>
+        </div>
+      </div>
 
       <!-- Features -->
       <section class="section" id="features">
         <div class="container">
+          <p class="kicker">Features</p>
           <h2>Why Browser Co-Pilot?</h2>
           <p class="section-sub">Small, sharp, and honest about what it does.</p>
           <div class="cards">
@@ -223,7 +256,7 @@
               </div>
               <h3>Tested and typed</h3>
               <p>
-                TypeScript strict mode, 28 Vitest tests including an in-memory MCP round trip,
+                TypeScript strict mode, 29 Vitest tests including an in-memory MCP round trip,
                 ESLint + Prettier, CI on Node 20 and 22.
               </p>
             </article>
@@ -232,8 +265,9 @@
       </section>
 
       <!-- How it works -->
-      <section class="section" id="how">
+      <section class="section section-alt" id="how">
         <div class="container">
+          <p class="kicker">Under the hood</p>
           <h2>How it works</h2>
           <p class="section-sub">Your agent talks MCP over stdio - the server drives Chromium.</p>
           <div class="diagram">
@@ -247,11 +281,41 @@
         </div>
       </section>
 
-      <!-- Tools -->
-      <section class="section section-alt" id="tools">
+      <!-- Tools explorer -->
+      <section class="section" id="tools">
         <div class="container">
+          <p class="kicker">API</p>
           <h2>The seven tools</h2>
-          <p class="section-sub">Everything an agent needs to drive a page.</p>
+          <p class="section-sub">Pick a tool - see exactly what goes in and what comes out.</p>
+
+          <div class="explorer">
+            <div class="tabs" role="tablist" aria-label="Browser tools">
+              <button role="tab" data-tool="open" aria-selected="true">open</button>
+              <button role="tab" data-tool="read_page" aria-selected="false">read_page</button>
+              <button role="tab" data-tool="screenshot" aria-selected="false">screenshot</button>
+              <button role="tab" data-tool="click" aria-selected="false">click</button>
+              <button role="tab" data-tool="type" aria-selected="false">type</button>
+              <button role="tab" data-tool="press" aria-selected="false">press</button>
+              <button role="tab" data-tool="close" aria-selected="false">close</button>
+            </div>
+            <div class="explorer-panel">
+              <div class="explorer-head">
+                <h3 id="explorer-title">open</h3>
+                <p id="explorer-desc" class="muted"></p>
+              </div>
+              <div class="explorer-code">
+                <div>
+                  <span class="code-label">request</span>
+                  <pre><code id="explorer-request"></code></pre>
+                </div>
+                <div>
+                  <span class="code-label">response</span>
+                  <pre><code id="explorer-response"></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="table-wrap">
             <table>
               <thead>
@@ -312,8 +376,9 @@
       </section>
 
       <!-- Quickstart -->
-      <section class="section" id="quickstart">
+      <section class="section section-alt" id="quickstart">
         <div class="container">
+          <p class="kicker">60 seconds</p>
           <h2>Quickstart</h2>
           <p class="section-sub">Node 20+ and an MCP client. That's it.</p>
           <div class="steps">
@@ -387,9 +452,85 @@ npm run build</code></pre>
         </div>
       </section>
 
-      <!-- FAQ -->
-      <section class="section section-alt" id="faq">
+      <!-- Comparison -->
+      <section class="section" id="compare">
+        <div class="container">
+          <p class="kicker">Honest comparison</p>
+          <h2>How it compares</h2>
+          <p class="section-sub">To the alternatives an agent dev actually weighs.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Browser Co-Pilot</th>
+                  <th>DIY Playwright script</th>
+                  <th>Browser framework without MCP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Agent-native (MCP)</td>
+                  <td class="yes">✅</td>
+                  <td class="no">❌</td>
+                  <td class="no">❌</td>
+                </tr>
+                <tr>
+                  <td>Structured JSON results</td>
+                  <td class="yes">✅</td>
+                  <td>depends</td>
+                  <td>depends</td>
+                </tr>
+                <tr>
+                  <td>http/https-only URL policy</td>
+                  <td class="yes">✅</td>
+                  <td>manual</td>
+                  <td>manual</td>
+                </tr>
+                <tr>
+                  <td>Untrusted page content flagged</td>
+                  <td class="yes">✅</td>
+                  <td>manual</td>
+                  <td>manual</td>
+                </tr>
+                <tr>
+                  <td>No JavaScript-eval tool</td>
+                  <td class="yes">✅</td>
+                  <td>n/a</td>
+                  <td>varies</td>
+                </tr>
+                <tr>
+                  <td>Tests + CI out of the box</td>
+                  <td class="yes">✅</td>
+                  <td>varies</td>
+                  <td>varies</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Share -->
+      <section class="section section-alt share">
         <div class="container narrow">
+          <h2>Spread the word</h2>
+          <p class="section-sub">The pitch, in one card. Share it with a friend.</p>
+          <a href="https://github.com/slax-software/browser-copilot-mcp">
+            <img
+              src="assets/ad.svg"
+              alt="Browser Co-Pilot MCP - give your agent a real browser, not a guess"
+              width="1200"
+              height="630"
+            />
+          </a>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="container narrow">
+          <p class="kicker">Questions</p>
           <h2>FAQ</h2>
           <details>
             <summary>Does it need an API key?</summary>
