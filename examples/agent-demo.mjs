@@ -42,10 +42,18 @@ async function call(name, args = {}) {
 
 try {
   await call('open', { url: 'https://example.com' });
+  const snap = await call('snapshot', {});
+  const outline = JSON.parse(String(snap.content.find((b) => b.type === 'text')?.text ?? '{}'));
+  const link = (outline.nodes ?? []).find((node) => node.role === 'link');
+  if (link) {
+    await call('click', { target: link.ref });
+  } else {
+    await call('click', { target: 'a' });
+  }
   await call('read_page');
-  await call('screenshot');
-  await call('click', { selector: 'a' });
-  await call('read_page');
+  await call('go_back');
+  await call('screenshot', { fullPage: true });
+  await call('list_forms');
 } finally {
   await call('close');
   await client.close();
