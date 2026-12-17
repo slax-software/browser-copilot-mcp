@@ -66,12 +66,20 @@ describe('BrowserController', () => {
 
   it('truncates very long page text', async () => {
     const { controller, page } = setup();
-    page.evaluate.mockResolvedValue('x'.repeat(25_000));
+    page.evaluate.mockResolvedValue({ text: 'x'.repeat(25_000), links: [] });
     await controller.open('https://example.com');
     const result = await controller.readPage();
     expect(result.truncated).toBe(true);
     expect(result.text.length).toBeLessThan(25_000);
     expect(result.text.endsWith('[truncated]')).toBe(true);
+  });
+
+  it('returns page text together with links', async () => {
+    const { controller } = setup();
+    await controller.open('https://example.com');
+    const result = await controller.readPage();
+    expect(result.text).toBe('Hello from the page');
+    expect(result.links).toEqual([{ text: 'Example', href: 'https://example.com/' }]);
   });
 
   it('clicks, types and presses keys', async () => {
@@ -93,11 +101,20 @@ describe('BrowserController', () => {
   });
 
   it('captures screenshots as base64 png', async () => {
-    const { controller } = setup();
+    const { controller, page } = setup();
     await controller.open('https://example.com');
     const shot = await controller.screenshot();
     expect(shot.mimeType).toBe('image/png');
     expect(shot.data).toBe(Buffer.from('fake-png-bytes').toString('base64'));
+    expect(page.screenshot).toHaveBeenCalledWith({ type: 'png', fullPage: false });
+    await controller.screenshot({ fullPage: true });
+    expect(page.screenshot).toHaveBeenLastCalledWith({ type: 'png', fullPage: true });
+  });
+
+  it('auto-dismisses JS dialogs so actions never hang', async () => {
+    const { controller, page } = setup();
+    await controller.open('https://example.com');
+    expect(page.on).toHaveBeenCalledWith('dialog', expect.any(Function));
   });
 
   it('closes and relaunches on demand', async () => {
