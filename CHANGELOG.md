@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Landing website in `website/`, deployed to GitHub Pages.
+- Numbered guides in `docs/`: install, tools reference, clients and architecture.
+- Hero banner and logo in `repo-assets/`.
+
+### Changed
+
+- README restructured after popular open-source project layouts: hero image,
+  badge row, table of contents, comparison table, FAQ, limitations and
+  disclaimer sections.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
