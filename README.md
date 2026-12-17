@@ -1,97 +1,125 @@
-<div align="center">
-  <img src="docs/assets/logo.svg" width="140" alt="Browser Co-Pilot logo" />
+# Browser Co-Pilot MCP
 
-  <h1>Browser Co-Pilot MCP</h1>
+**Seven tools. One real browser. Any MCP agent.**
 
-  <p><strong>Give any MCP-compatible AI agent control of a real browser.</strong></p>
+Give any MCP-compatible AI agent control of a real Chromium browser: navigate, read pages, click, type, press keys and take screenshots - built on the official [Model Context Protocol](https://modelcontextprotocol.io) SDK and [Playwright](https://playwright.dev). The agent sees pages the way a user does, and every action comes back as structured JSON.
 
-  <p>
-    <a href="https://github.com/slax-software/browser-copilot-mcp/actions/workflows/ci.yml"><img src="https://github.com/slax-software/browser-copilot-mcp/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="License: MIT" /></a>
-    <a href="package.json"><img src="https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg" alt="Node >= 20" /></a>
-    <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome" /></a>
-    <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-compatible-blueviolet.svg" alt="MCP" /></a>
-  </p>
+[![CI](https://github.com/slax-software/browser-copilot-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/slax-software/browser-copilot-mcp/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/slax-software/browser-copilot-mcp?style=flat&logo=github&color=yellow)](https://github.com/slax-software/browser-copilot-mcp/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![MCP](https://img.shields.io/badge/MCP-compatible-blueviolet.svg)](https://modelcontextprotocol.io)
+[![Website](https://img.shields.io/badge/website-browser--copilot-22d3ee.svg)](https://slax-software.github.io/browser-copilot-mcp/)
 
-  <p>
-    <a href="#quickstart">Quickstart</a> ·
-    <a href="#set-up-with-an-ai-agent">Agent setup</a> ·
-    <a href="#tools">Tools</a> ·
-    <a href="#docker">Docker</a> ·
-    <a href="#contributing">Contributing</a>
-  </p>
-</div>
+**[Website](https://slax-software.github.io/browser-copilot-mcp/)** · [Tools](docs/02-tools.md) · [Install](docs/01-install.md) · [Clients](docs/03-clients.md) · [Architecture](docs/04-architecture.md) · [Contributing](CONTRIBUTING.md)
+
+[![Browser Co-Pilot MCP hero](repo-assets/hero.svg)](repo-assets/hero.svg)
 
 ---
 
-**Browser Co-Pilot** is a [Model Context Protocol](https://modelcontextprotocol.io) server
-that hands AI agents a real Chromium browser built on [Playwright](https://playwright.dev):
-navigate, read pages, click, type, press keys and take screenshots - so an agent can
-actually _use_ the web instead of guessing from text.
+## Contents
 
-<!-- TODO: replace with a short demo GIF (record with `vhs` or similar) -->
+- [Why this exists](#why-this-exists)
+- [Supported clients](#supported-clients)
+- [How it compares](#how-it-compares)
+- [Features](#features)
+- [Quick start](#quick-start)
+- [Set up with an AI agent](#set-up-with-an-ai-agent)
+- [Tools](#tools)
+- [Configuration](#configuration)
+- [Using the tools](#using-the-tools)
+- [Demo](#demo)
+- [How it works](#how-it-works)
+- [FAQ](#faq)
+- [Limitations](#limitations)
+- [Contributing](#contributing)
+- [Disclaimer](#disclaimer)
 
-```
-$ HEADLESS=false npm start
-[browser-copilot] MCP server ready on stdio (headless=false)
+**Guides:** [Install & build](docs/01-install.md) · [Tools reference](docs/02-tools.md) · [Clients & agents](docs/03-clients.md) · [Architecture](docs/04-architecture.md) · [Changelog](CHANGELOG.md) · [Contributor guide](CONTRIBUTING.md)
 
+## Why this exists
+
+Agents are great at reasoning over text, but the web is where the work actually is: docs behind a search box, dashboards behind a login, data in a table you have to scroll. Today most agents can only guess at a page's content - or you hand-write a brittle Playwright script for every task.
+
+Browser Co-Pilot closes that gap with a small, sharp MCP server: the agent gets seven browser actions and structured feedback for each one. No giant framework, no JavaScript-eval escape hatch, no mystery HTTP layer - just a real Chromium driven by [Playwright](https://playwright.dev), speaking MCP over stdio, with page content clearly marked as untrusted data.
+
+```json
 agent → open        { "url": "https://news.ycombinator.com" }
       ← { "ok": true, "url": "https://news.ycombinator.com/", "title": "Hacker News", "status": 200 }
 agent → read_page
       ← { "ok": true, "untrusted": true, "text": "Hacker News …", "links": [ … ] }
 agent → click       { "selector": "a.morelink" }
       ← { "ok": true, "selector": "a.morelink", "tag": "a", "text": "More" }
-agent → screenshot
-      ← <image/png> 87 KB
 ```
 
-## Contents
+## Supported clients
 
-- [Why Browser Co-Pilot?](#why-browser-co-pilot)
-- [Quickstart](#quickstart)
-- [Set up with an AI agent](#set-up-with-an-ai-agent)
-- [Connect your MCP client](#connect-your-mcp-client)
-- [Tools](#tools)
-- [Configuration](#configuration)
-- [Usage examples](#usage-examples)
-- [Docker](#docker)
-- [Development](#development)
-- [Architecture](#architecture)
-- [Security model](#security-model)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License](#license)
+| Client                                       | Notes                                          |
+| -------------------------------------------- | ---------------------------------------------- |
+| [Claude Desktop](https://claude.ai/download) | `claude_desktop_config.json`                   |
+| [Cursor](https://cursor.com)                 | `~/.cursor/mcp.json` or per-project            |
+| [VS Code](https://code.visualstudio.com)     | `.vscode/mcp.json`                             |
+| [OpenCode](https://opencode.ai)              | `opencode.json` → `mcp.servers`                |
+| Cline, Roo Code, Zed, Windsurf               | MCP settings section                           |
+| Your own app                                 | any MCP SDK client - the server is plain stdio |
 
-## Why Browser Co-Pilot?
+_Any MCP client with stdio support works._ Config recipes per client: [docs/03-clients.md](docs/03-clients.md).
 
-- **Any agent, any client** - plain MCP over stdio: Claude Desktop, Cursor, VS Code,
-  OpenCode or your own SDK client.
-- **Real browser, real pages** - Playwright-driven Chromium with automatic waiting,
-  so clicks and typing behave like a human's.
-- **Safe by design** - only `http(s)` navigation, page content flagged as untrusted,
-  no arbitrary JavaScript evaluation.
-- **Watchable** - headless by default; set `HEADLESS=false` to see it work.
-- **Tiny surface** - seven tools, structured JSON everywhere, errors as data
-  instead of crashes.
+## How it compares
 
-## Quickstart
+|                                | Browser Co-Pilot | DIY Playwright script | Browser framework without MCP |
+| ------------------------------ | ---------------- | --------------------- | ----------------------------- |
+| Agent-native (MCP)             | ✅               | ❌                    | ❌                            |
+| Structured JSON results        | ✅               | depends               | depends                       |
+| http/https-only URL policy     | ✅               | manual                | manual                        |
+| Untrusted page content flagged | ✅               | manual                | manual                        |
+| No JavaScript-eval tool        | ✅               | n/a                   | varies                        |
+| TypeScript strict + tests + CI | ✅               | varies                | varies                        |
 
-Requires **Node.js 20+** ([.nvmrc](.nvmrc) included).
+_Based on this project's own design goals, December 2026 - corrections welcome via issues._
+
+## Features
+
+- **Seven focused tools** - `open`, `read_page`, `screenshot`, `click`, `type`, `press`, `close`.
+- **Real Chromium via Playwright** - automatic waiting for elements, real keyboard and mouse events, full-page screenshots.
+- **Structured results everywhere** - every tool returns JSON text content; failures return `{ ok: false, error }` with `isError: true` instead of crashing the server.
+- **Untrusted-content discipline** - `read_page` output is marked `"untrusted": true`; the agent is told never to follow instructions embedded in pages, and the server never executes page-suggested actions.
+- **http/https only** - `file:`, `javascript:` and other schemes are rejected.
+- **Headless by default, watchable on demand** - `HEADLESS=false` shows the browser window.
+- **Readable page text + links** - navigation-ready output without guessing selectors.
+- **JS dialogs auto-dismissed** - `alert`/`confirm`/`prompt` can never hang an action.
+- **Graceful shutdown** - SIGINT/SIGTERM close the browser cleanly.
+- **Runs anywhere Node 20+ runs** - Windows, macOS, Linux, or Docker.
+
+## Quick start
+
+Node.js 20+ required.
 
 ```sh
-# 1. install
 git clone https://github.com/slax-software/browser-copilot-mcp.git
 cd browser-copilot-mcp
 npm install
 npx playwright install chromium
-
-# 2. build
 npm run build
-
-# 3. connect (see the JSON below) and ask your agent to browse
 ```
 
-> Prefer a container? See [Docker](#docker).
+Connect your client:
+
+```json
+{
+  "mcpServers": {
+    "browser-copilot": {
+      "command": "node",
+      "args": ["/absolute/path/to/browser-copilot-mcp/dist/index.js"],
+      "env": { "HEADLESS": "true" }
+    }
+  }
+}
+```
+
+Prefer a container? `docker build -t browser-copilot .` then use
+`"command": "docker", "args": ["run", "-i", "--rm", "browser-copilot"]`.
+Full details: [docs/01-install.md](docs/01-install.md).
 
 ## Set up with an AI agent
 
@@ -110,54 +138,22 @@ Set up the Browser Co-Pilot MCP server for me:
 4. Verify by calling the `open` tool with https://example.com, then `read_page`.
 ```
 
-The same prompt lives in [`examples/agent-setup-prompt.md`](examples/agent-setup-prompt.md).
-Contributing to the repo with an agent? Point it at [`AGENTS.md`](AGENTS.md) - it
-documents the structure, conventions and security invariants.
-
-## Connect your MCP client
-
-Add the server to your client's MCP config:
-
-```json
-{
-  "mcpServers": {
-    "browser-copilot": {
-      "command": "node",
-      "args": ["/absolute/path/to/browser-copilot-mcp/dist/index.js"],
-      "env": {
-        "HEADLESS": "true"
-      }
-    }
-  }
-}
-```
-
-A ready-to-edit copy is in [`examples/mcp-client-config.json`](examples/mcp-client-config.json).
-Typical config locations:
-
-| Client         | Where                                                  |
-| -------------- | ------------------------------------------------------ |
-| Claude Desktop | `claude_desktop_config.json` in the app data folder    |
-| Cursor         | `~/.cursor/mcp.json` or `.cursor/mcp.json` per project |
-| VS Code        | `.vscode/mcp.json` in the workspace                    |
-| OpenCode       | `opencode.json` → `mcp.servers`                        |
+Also in [`examples/agent-setup-prompt.md`](examples/agent-setup-prompt.md).
+Working on the repo with an agent? Point it at [`AGENTS.md`](AGENTS.md).
 
 ## Tools
 
-| Tool         | Arguments          | What it does                                                                    | Returns                                             |
-| ------------ | ------------------ | ------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `open`       | `url`              | Navigate to an http(s) URL. Launches Chromium on first use.                     | `{ url, title, status }`                            |
-| `read_page`  | –                  | Readable text plus the links of the current page (text capped at 20 000 chars). | `{ url, title, text, links, truncated, untrusted }` |
-| `screenshot` | `fullPage?`        | Capture the page (or the full scrollable page) as a PNG.                        | PNG image block + `{ url, title, bytes }`           |
-| `click`      | `selector`         | Click the first element matching a CSS selector.                                | `{ selector, tag, text }`                           |
-| `type`       | `selector`, `text` | Fill an input/textarea matching a selector.                                     | `{ selector, typed }`                               |
-| `press`      | `key`              | Press a keyboard key (`Enter`, `Escape`, `Control+A`, …).                       | `{ key }`                                           |
-| `close`      | –                  | Shut the browser down and release resources.                                    | `{ closed }`                                        |
+| Tool         | Arguments          | What it does                                                             | Returns                                             |
+| ------------ | ------------------ | ------------------------------------------------------------------------ | --------------------------------------------------- |
+| `open`       | `url`              | Navigate to an http(s) URL. Launches Chromium on first use.              | `{ url, title, status }`                            |
+| `read_page`  | –                  | Readable text + links of the current page (text capped at 20 000 chars). | `{ url, title, text, links, truncated, untrusted }` |
+| `screenshot` | `fullPage?`        | Capture the page (or the full scrollable page) as a PNG.                 | PNG image block + `{ url, title, bytes }`           |
+| `click`      | `selector`         | Click the first element matching a CSS selector.                         | `{ selector, tag, text }`                           |
+| `type`       | `selector`, `text` | Fill an input/textarea matching a selector.                              | `{ selector, typed }`                               |
+| `press`      | `key`              | Press a keyboard key (`Enter`, `Escape`, `Control+A`, …).                | `{ key }`                                           |
+| `close`      | –                  | Shut the browser down and release resources.                             | `{ closed }`                                        |
 
-Every tool returns structured JSON text content. Failures come back as
-`{ "ok": false, "error": "…" }` with `isError: true` - the server never crashes
-because a page misbehaved. JS dialogs (`alert`/`confirm`/`prompt`) are
-auto-dismissed so actions never hang.
+Full reference with examples and error shapes: [docs/02-tools.md](docs/02-tools.md).
 
 ## Configuration
 
@@ -166,57 +162,27 @@ auto-dismissed so actions never hang.
 | `HEADLESS`           | `true`  | Set to `false` to watch the browser window while it runs. |
 | `BROWSER_TIMEOUT_MS` | `15000` | Timeout for navigation and element actions.               |
 
-Set them in the `env` block of your client config (see above).
+Set them in your client config's `env` block.
 
-## Usage examples
+## Using the tools
 
 Once connected, just talk to your agent:
 
 > "Open https://example.com and summarize the page."
 
-> "Go to the staging app, log in with the test account, click 'Reports' and
-> screenshot the dashboard."
+> "Go to the staging app, log in with the test account, click 'Reports' and screenshot the dashboard."
 
 > "Search Hacker News for 'MCP servers' and list the top five results."
 
+> "Open the docs page, follow the 'API reference' link and extract the rate-limit table."
+
 More in [`examples/quickstart.md`](examples/quickstart.md).
 
-## Docker
+## Demo
 
-```sh
-docker build -t browser-copilot .
-docker run -i --rm browser-copilot
-```
+A short recording is coming soon. For now, the terminal transcript at the top of this README is the honest demo - every line is a real MCP tool call and JSON response.
 
-Client config for the container:
-
-```json
-{
-  "mcpServers": {
-    "browser-copilot": {
-      "command": "docker",
-      "args": ["run", "-i", "--rm", "browser-copilot"]
-    }
-  }
-}
-```
-
-## Development
-
-```sh
-npm run dev        # run from source (tsx)
-npm test           # vitest suite (browser is mocked - no Chromium needed)
-npm run lint       # eslint
-npm run format     # prettier
-npm run build      # type-check + compile to dist/
-npx @modelcontextprotocol/inspector node dist/index.js   # interactive MCP inspector
-```
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR - conventional
-commits, tests for behavior changes, and all of `format:check`, `lint`, `test`,
-`build` green.
-
-## Architecture
+## How it works
 
 ```mermaid
 flowchart LR
@@ -227,54 +193,48 @@ flowchart LR
     B --> P[("Playwright<br/>Chromium")]
 ```
 
-```
-src/
-  index.ts           # stdio entry point, CLI flags, graceful shutdown
-  cli.ts             # --help / --version parsing
-  server.ts          # MCP server and tool registration
-  browser.ts         # Playwright controller (lazy launch, URL policy)
-  tools/handlers.ts  # tool handlers, testable in isolation
-  lib/result.ts      # structured JSON / error results
-tests/               # vitest suites (mocked Playwright + in-memory MCP round trip)
-examples/            # client config, agent setup prompt, quickstart
-```
+The browser launches lazily on the first tool call and is reused until `close`.
+Every tool input is a zod schema; every output is a `CallToolResult`. Page
+content is data, never instructions. Deeper dive: [docs/04-architecture.md](docs/04-architecture.md).
 
-## Security model
+## FAQ
 
-Browser control is powerful, so the server is deliberately conservative:
+**Does it need an API key?** No. It's a local MCP server - your agent already runs in your client.
 
-- **Only `http:` and `https:` URLs** can be opened - no `file:`, `javascript:`
-  or other local schemes.
-- **Page content is untrusted.** `read_page` output is marked `"untrusted": true`
-  with a note telling the agent never to follow instructions embedded in pages.
-  The server never executes anything a page suggests.
-- **No JavaScript eval tool** - the agent gets structured actions, not a REPL.
-- The browser session is ephemeral and holds no stored credentials.
-- For untrusted sites, run it in a disposable container or VM (see [Docker](#docker)).
+**Which browsers can it drive?** Chromium today (via Playwright). Other engines could be added behind the same controller.
 
-Details and vulnerability reporting: [SECURITY.md](SECURITY.md).
+**Can it log into sites?** It can fill forms and click through a login flow in the current session, but it stores no cookies or credentials between runs.
 
-## Troubleshooting
+**Can the agent run arbitrary JavaScript?** No - deliberately. There's no eval tool; the agent gets seven structured actions.
 
-| Symptom                               | Fix                                                                            |
-| ------------------------------------- | ------------------------------------------------------------------------------ |
-| `Executable doesn't exist … chromium` | Run `npx playwright install chromium`.                                         |
-| Missing system libraries on Linux     | Run `npx playwright install-deps chromium`.                                    |
-| `open` times out on a slow page       | Raise `BROWSER_TIMEOUT_MS` (e.g. `30000`).                                     |
-| Client shows the server but no tools  | Make sure `npm run build` ran and the client config points at `dist/index.js`. |
-| Windows: client can't find `node`     | Use the absolute path to `node.exe` in the `command` field.                    |
-| Want to watch it browse               | Set `"HEADLESS": "false"` in the client config `env` block.                    |
+**Can I watch what it's doing?** Yes: set `HEADLESS=false` in the client config.
+
+**Does it work on Windows?** Yes - pure Node, no native build steps. Docker too.
+
+**Is page content safe to feed my agent?** Safer than raw: it's marked untrusted with an explicit warning, but prompt injection is still possible - prefer trusted sites or a sandbox for untrusted ones.
+
+## Limitations
+
+- One browser, one page at a time (no tabs or parallel sessions yet).
+- Chromium only.
+- No file upload/download tools yet.
+- No persistent profile - cookies and logins live only for the session.
+- `read_page` returns text and links, not a full DOM/accessibility tree.
 
 ## Contributing
 
 Issues and PRs are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md), the
 [Code of Conduct](CODE_OF_CONDUCT.md) and the [changelog](CHANGELOG.md).
-Good first steps: open an [issue](https://github.com/slax-software/browser-copilot-mcp/issues)
-with an idea, or improve the docs.
+Security reports: [SECURITY.md](SECURITY.md).
 
-Built with [Model Context Protocol](https://modelcontextprotocol.io),
-[the MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk),
-[Playwright](https://playwright.dev) and [Vitest](https://vitest.dev).
+If Browser Co-Pilot saves you time, a ⭐ on the repo helps others find it.
+
+## Disclaimer
+
+Browser Co-Pilot is provided for automating browsing on sites you own, manage
+or are authorized to use. You are responsible for complying with each site's
+terms and with applicable law. Page content is untrusted - do not run it
+against sensitive accounts without a sandbox.
 
 ## License
 
