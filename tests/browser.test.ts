@@ -276,9 +276,7 @@ describe('BrowserController', () => {
     const saved = await controller.savePage('.test-tmp-browser/page.md');
     expect(saved).toMatchObject({ saved: true, format: 'markdown' });
     await expect(controller.savePage('../outside.md')).rejects.toThrow(/outside the workspace/);
-    await expect(controller.saveState('C:/Windows/evil.json')).rejects.toThrow(
-      /outside the workspace/,
-    );
+    await expect(controller.saveState('../evil.json')).rejects.toThrow(/outside the workspace/);
   });
 
   it('loads state and applies it to the next context', async () => {
