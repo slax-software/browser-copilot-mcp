@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
+### Added
+
+- `read_page` now also returns the page links (`{ text, href }`, capped at 100)
+  so agents can navigate without guessing selectors.
+- `screenshot` accepts `fullPage` to capture the entire scrollable page.
+- JS dialogs (`alert`/`confirm`/`prompt`) are auto-dismissed so actions never hang.
+- CLI flags: `--help`/`-h` and `--version`/`-V`.
+- Dockerfile and `.dockerignore` for containerized use.
+- `AGENTS.md` for AI coding agents, `SECURITY.md`, GitHub issue templates,
+  a pull request template and Dependabot configuration.
+- `examples/agent-setup-prompt.md`: a copy-paste prompt that lets an agent
+  install and connect the server by itself.
+
+### Changed
+
+- README redesigned with a logo, badges, table of contents, Docker and
+  architecture sections.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
