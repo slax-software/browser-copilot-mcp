@@ -37,7 +37,7 @@ npm run format:check && npm run lint && npm test && npm run build
 | `tests/`                | Vitest suites; Playwright is mocked in `tests/helpers/`      |
 | `docs/`                 | numbered guides (install, tools, clients, architecture)      |
 | `website/`              | static landing page deployed to GitHub Pages                 |
-| `repo-assets/`          | logo and hero banner used by the README                      |
+| `repo-assets/`          | graphics and banners used by the README and site             |
 
 ## Conventions
 

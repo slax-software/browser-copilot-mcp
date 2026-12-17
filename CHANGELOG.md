@@ -12,6 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Landing website in `website/`, deployed to GitHub Pages.
 - Numbered guides in `docs/`: install, tools reference, clients and architecture.
 - Hero banner and logo in `repo-assets/`.
+- More README graphics: tools grid, how-it-works diagram, animated demo and an
+  ad banner (`repo-assets/`).
+- Website: animated hero demo, how-it-works section, scroll-reveal animations
+  and a star CTA.
+
+### Fixed
+
+- The controller now recovers when Chromium crashes or disconnects instead of
+  staying in a broken state.
 
 ### Changed
 
