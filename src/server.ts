@@ -4,7 +4,7 @@ import type { BrowserController } from './browser.js';
 import { createToolHandlers } from './tools/handlers.js';
 
 export const SERVER_NAME = 'browser-copilot';
-export const SERVER_VERSION = '0.2.0';
+export const SERVER_VERSION = '0.3.0';
 
 /**
  * Register all browser tools on a fresh MCP server instance.

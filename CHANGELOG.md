@@ -7,15 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
 ### Added
 
-- Landing website in `website/`, deployed to GitHub Pages.
+- Landing website in `website/`, deployed to GitHub Pages: aurora background,
+  animated hero demo, interactive tools explorer, comparison table, share
+  section and a 404 page.
 - Numbered guides in `docs/`: install, tools reference, clients and architecture.
 - Hero banner and logo in `repo-assets/`.
 - More README graphics: tools grid, how-it-works diagram, animated demo and an
   ad banner (`repo-assets/`).
-- Website: animated hero demo, how-it-works section, scroll-reveal animations
-  and a star CTA.
+- `examples/agent-demo.mjs`: a runnable end-to-end demo that drives the built
+  server through the MCP SDK against a real browser.
 
 ### Fixed
 

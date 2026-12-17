@@ -179,7 +179,14 @@ Once connected, just talk to your agent:
 
 > "Open the docs page, follow the 'API reference' link and extract the rate-limit table."
 
-More in [`examples/quickstart.md`](examples/quickstart.md).
+More in [`examples/quickstart.md`](examples/quickstart.md). Prefer a runnable
+walkthrough? [`examples/agent-demo.mjs`](examples/agent-demo.mjs) drives a real
+browser through this server end to end:
+
+```sh
+node examples/agent-demo.mjs                 # headless
+HEADLESS=false node examples/agent-demo.mjs  # watch it browse
+```
 
 ## Demo
 
